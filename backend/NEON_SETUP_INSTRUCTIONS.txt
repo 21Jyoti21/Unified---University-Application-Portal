@@ -1,0 +1,62 @@
+================================================================================
+NEON DATABASE SETUP INSTRUCTIONS
+================================================================================
+
+STEP 1: Update your .env file
+------------------------------
+Open backend/.env and make sure it has this EXACT line at the top:
+
+DATABASE_URL=postgresql://neondb_owner:npg_qEpe4siaKy9R@ep-crimson-unit-a4nhkd1x-pooler.us-east-1.aws.neon.tech/uap_db?sslmode=require&channel_binding=require
+
+⚠️ IMPORTANT: Remove any old database config lines (DB_HOST, DB_PORT, DB_NAME, 
+DB_USER, DB_PASSWORD) - they are no longer used. The application ONLY uses 
+DATABASE_URL now.
+
+
+STEP 2: Verify the connection
+------------------------------
+Run this command to test your Neon database connection:
+
+    npm run verify-db
+
+This will check if everything is configured correctly.
+
+
+STEP 3: Run migrations
+-----------------------
+If the database is empty, run migrations to create tables:
+
+    npm run migrate
+
+This creates:
+- All database tables
+- Admin user: admin@uap.com / admin123
+- Student user: 22ucs096@lnmiit.ac.in / 909090
+- Sample IITs and programs
+
+
+STEP 4: Start the server
+-------------------------
+    npm run dev
+
+You should see "Database connected successfully" message.
+
+
+================================================================================
+IMPORTANT NOTES:
+================================================================================
+
+✅ You are now using NEON CLOUD PostgreSQL (not local PostgreSQL)
+✅ No local PostgreSQL installation needed
+✅ Database is accessible from anywhere with internet
+✅ SSL is automatically enabled for secure connections
+✅ Connection timeout is set to 10 seconds for cloud connections
+
+If you see connection errors:
+- Check your internet connection
+- Verify DATABASE_URL in .env file
+- Make sure your Neon database is active
+- Run: npm run verify-db
+
+================================================================================
+

@@ -1,0 +1,71 @@
+# ============================================================================
+# BACKEND .ENV FILE TEMPLATE
+# ============================================================================
+# Copy this content to your backend/.env file
+# ============================================================================
+
+# ============================================================================
+# DATABASE CONFIGURATION - NEON CLOUD POSTGRESQL
+# ============================================================================
+# This is the ONLY database configuration needed
+# Remove any old DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD lines
+# ============================================================================
+DATABASE_URL=postgresql://neondb_owner:npg_qEpe4siaKy9R@ep-crimson-unit-a4nhkd1x-pooler.us-east-1.aws.neon.tech/uap_db?sslmode=require&channel_binding=require
+
+# ============================================================================
+# SERVER CONFIGURATION
+# ============================================================================
+PORT=3001
+NODE_ENV=development
+
+# ============================================================================
+# JWT CONFIGURATION
+# ============================================================================
+JWT_SECRET=your-super-secret-jwt-key-change-in-production
+JWT_EXPIRES_IN=7d
+
+# ============================================================================
+# SESSION CONFIGURATION
+# ============================================================================
+SESSION_SECRET=your-super-secret-session-key-change-in-production
+
+# ============================================================================
+# AI SERVICE CONFIGURATION (Optional)
+# ============================================================================
+AI_API_KEY=your-ai-api-key
+AI_MODEL=llama-3.1-8b-instruct
+AI_API_URL=https://api.openai.com/v1/chat/completions
+
+# ============================================================================
+# UPLOAD CONFIGURATION
+# ============================================================================
+UPLOAD_DIR=./uploads
+MAX_FILE_SIZE=10485760
+
+# ============================================================================
+# PAYMENT CONFIGURATION (Optional - Stripe)
+# ============================================================================
+STRIPE_SECRET_KEY=your-stripe-secret-key
+STRIPE_WEBHOOK_SECRET=your-stripe-webhook-secret
+
+# ============================================================================
+# REDIS CONFIGURATION (Optional)
+# ============================================================================
+REDIS_HOST=localhost
+REDIS_PORT=6379
+
+# ============================================================================
+# FRONTEND URL (Optional)
+# ============================================================================
+FRONTEND_URL=http://localhost:3000
+
+# ============================================================================
+# IMPORTANT NOTES:
+# ============================================================================
+# 1. This project uses NEON CLOUD PostgreSQL - no local PostgreSQL needed
+# 2. DATABASE_URL is the ONLY database configuration required
+# 3. All database connections use SSL automatically
+# 4. Do NOT add DB_HOST, DB_PORT, DB_NAME, DB_USER, or DB_PASSWORD
+# ============================================================================
+
+
