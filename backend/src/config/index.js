@@ -5,8 +5,6 @@ module.exports = {
   nodeEnv: process.env.NODE_ENV || 'development',
   
   db: {
-    // Database connection is handled via DATABASE_URL in src/db/index.js
-    // Using Neon Cloud PostgreSQL connection string
     connectionString: process.env.DATABASE_URL,
   },
   
