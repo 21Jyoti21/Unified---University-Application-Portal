@@ -17,7 +17,7 @@ class AnalyticsController {
       );
       stats.applicationsByStatus = statusStats.rows;
 
-      // Recent applications (last 30 days)
+      // Recent applications 
       const recentApps = await pool.query(
         `SELECT COUNT(*) as count 
          FROM applications 
@@ -60,7 +60,6 @@ class AnalyticsController {
       );
       stats.applicationsByUniversity = uniStats.rows;
 
-      // Applications by program
       const programStats = await pool.query(
         `SELECT p.id, p.name, p.code, u.code as university_code, u.name as university_name, COUNT(a.id) as count
          FROM programs p
