@@ -2,25 +2,21 @@ const pool = require('./index');
 
 async function seedData() {
   try {
-    console.log('🌱 Starting seed process...');
+    console.log('Starting seed process...');
     
-    // Wait a moment for database connection to establish
     await new Promise(resolve => setTimeout(resolve, 1000));
     
-    // Test connection first
     try {
       await pool.query('SELECT 1');
-      console.log('✅ Database connection verified');
+      console.log('Database connection verified');
     } catch (err) {
-      console.error('❌ Database connection failed:', err.message);
+      console.error('Database connection failed:', err.message);
       throw err;
     }
     
-    console.log('📚 Seeding IITs and programs...');
+    console.log('Seeding IITs and programs...');
 
-    // Insert all IITs (23 total)
     const iits = [
-      // Original 7 IITs
       { name: 'Indian Institute of Technology Bombay', code: 'IITB', location: 'Mumbai, Maharashtra' },
       { name: 'Indian Institute of Technology Delhi', code: 'IITD', location: 'New Delhi' },
       { name: 'Indian Institute of Technology Madras', code: 'IITM', location: 'Chennai, Tamil Nadu' },
@@ -28,7 +24,6 @@ async function seedData() {
       { name: 'Indian Institute of Technology Kharagpur', code: 'IITKGP', location: 'Kharagpur, West Bengal' },
       { name: 'Indian Institute of Technology Roorkee', code: 'IITR', location: 'Roorkee, Uttarakhand' },
       { name: 'Indian Institute of Technology Guwahati', code: 'IITG', location: 'Guwahati, Assam' },
-      // Newer IITs
       { name: 'Indian Institute of Technology Hyderabad', code: 'IITH', location: 'Hyderabad, Telangana' },
       { name: 'Indian Institute of Technology Gandhinagar', code: 'IITGN', location: 'Gandhinagar, Gujarat' },
       { name: 'Indian Institute of Technology Ropar', code: 'IITRPR', location: 'Rupnagar, Punjab' },
@@ -49,35 +44,31 @@ async function seedData() {
     ];
 
     for (const iit of iits) {
-      // Get or create university, ensure is_active is true
       let uniResult = await pool.query(`
         SELECT id, is_active FROM universities WHERE code = $1
       `, [iit.code]);
 
       let universityId;
       if (uniResult.rows.length === 0) {
-        // Create new university
         uniResult = await pool.query(`
           INSERT INTO universities (name, code, description, location, is_active)
           VALUES ($1, $2, 'Premier engineering institution', $3, true)
           RETURNING id
         `, [iit.name, iit.code, iit.location]);
         universityId = uniResult.rows[0].id;
-        console.log(`✅ Added ${iit.name} (${iit.code})`);
+        console.log(`Added ${iit.name} (${iit.code})`);
       } else {
-        // University exists - ensure it's active
         universityId = uniResult.rows[0].id;
         if (!uniResult.rows[0].is_active) {
           await pool.query(`
             UPDATE universities SET is_active = true WHERE id = $1
           `, [universityId]);
-          console.log(`✅ Activated ${iit.name} (${iit.code})`);
+          console.log(`Activated ${iit.name} (${iit.code})`);
         } else {
-          console.log(`ℹ️  ${iit.name} (${iit.code}) already exists and is active`);
+          console.log(`${iit.name} (${iit.code}) already exists and is active`);
         }
       }
       
-      // Add sample programs for each IIT
       const programs = [
           {
             name: 'Master of Technology in Computer Science and Engineering',
@@ -148,7 +139,6 @@ async function seedData() {
             let requiredDocs = [];
             
             if (program.degreeType === 'M.Tech') {
-              // M.Tech required documents (as per user story)
               requiredDocs = [
                 { type: 'AADHAR_CARD', name: 'Aadhar Card', required: true, description: 'Identity verification document', order: 1 },
                 { type: 'DRIVER_LICENSE', name: 'Driver License', required: false, description: 'Optional secondary ID', order: 2 },
@@ -156,7 +146,6 @@ async function seedData() {
                 { type: 'TWELFTH_MARKSHEET', name: '12th Marksheet', required: true, description: 'Higher secondary qualification', order: 4 },
               ];
             } else if (program.degreeType === 'B.Tech') {
-              // B.Tech required documents
               requiredDocs = [
                 { type: 'AADHAR_CARD', name: 'Aadhar Card', required: true, description: 'Identity verification document', order: 1 },
                 { type: 'DRIVER_LICENSE', name: 'Driver License', required: false, description: 'Optional secondary ID', order: 2 },
@@ -196,10 +185,10 @@ async function seedData() {
       SELECT COUNT(*) as count FROM programs WHERE is_active = true
     `);
     
-    console.log('\n📊 Seeding Summary:');
+    console.log('\nSeeding Summary:');
     console.log(`   Universities: ${countResult.rows[0].count}`);
     console.log(`   Programs: ${programCountResult.rows[0].count}`);
-    console.log('\n✅ Seeding completed successfully!');
+    console.log('\nSeeding completed successfully!');
     process.exit(0);
   } catch (error) {
     console.error('Seeding error:', error);
