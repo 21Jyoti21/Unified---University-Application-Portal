@@ -11,7 +11,6 @@ async function runMigrations() {
     await pool.query(schema);
     console.log('Database migrations completed successfully!');
     
-    // Insert default admin user (password: admin123 - change in production!)
     const bcrypt = require('bcryptjs');
     const adminPasswordHash = await bcrypt.hash('admin123', 10);
     
@@ -21,7 +20,6 @@ async function runMigrations() {
       ON CONFLICT (email) DO NOTHING
     `, [adminPasswordHash]);
     
-    // Insert default student user (password: 909090)
     const studentPasswordHash = await bcrypt.hash('909090', 10);
     
     await pool.query(`
@@ -30,9 +28,7 @@ async function runMigrations() {
       ON CONFLICT (email) DO NOTHING
     `, [studentPasswordHash]);
     
-    // Insert all IITs (23 total)
     const iits = [
-      // Original 7 IITs
       { name: 'Indian Institute of Technology Bombay', code: 'IITB', location: 'Mumbai, Maharashtra' },
       { name: 'Indian Institute of Technology Delhi', code: 'IITD', location: 'New Delhi' },
       { name: 'Indian Institute of Technology Madras', code: 'IITM', location: 'Chennai, Tamil Nadu' },
@@ -40,7 +36,6 @@ async function runMigrations() {
       { name: 'Indian Institute of Technology Kharagpur', code: 'IITKGP', location: 'Kharagpur, West Bengal' },
       { name: 'Indian Institute of Technology Roorkee', code: 'IITR', location: 'Roorkee, Uttarakhand' },
       { name: 'Indian Institute of Technology Guwahati', code: 'IITG', location: 'Guwahati, Assam' },
-      // Newer IITs
       { name: 'Indian Institute of Technology Hyderabad', code: 'IITH', location: 'Hyderabad, Telangana' },
       { name: 'Indian Institute of Technology Gandhinagar', code: 'IITGN', location: 'Gandhinagar, Gujarat' },
       { name: 'Indian Institute of Technology Ropar', code: 'IITRPR', location: 'Rupnagar, Punjab' },
@@ -71,7 +66,6 @@ async function runMigrations() {
       if (uniResult.rows.length > 0) {
         const universityId = uniResult.rows[0].id;
         
-        // Add sample programs for each IIT
         const programs = [
           {
             name: 'Master of Technology in Computer Science and Engineering',
@@ -123,7 +117,6 @@ async function runMigrations() {
             program.intakeSeason
           ]);
 
-          // Add required documents for M.Tech programs (as per user story)
           if (program.degreeType === 'M.Tech' && progResult.rows.length > 0) {
             const programId = progResult.rows[0].id;
             
