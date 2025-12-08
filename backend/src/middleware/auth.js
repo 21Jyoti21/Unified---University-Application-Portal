@@ -14,7 +14,6 @@ const authenticateToken = async (req, res, next) => {
 
     const decoded = jwt.verify(token, config.jwt.secret);
     
-    // Verify user still exists and is active
     const result = await pool.query(
       'SELECT id, email, role, is_active FROM users WHERE id = $1',
       [decoded.userId]
@@ -42,7 +41,6 @@ const authenticateToken = async (req, res, next) => {
   }
 };
 
-// Check if user has required role
 const requireRole = (...roles) => {
   return (req, res, next) => {
     if (!req.user) {
