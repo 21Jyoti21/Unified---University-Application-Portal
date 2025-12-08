@@ -23,7 +23,7 @@ class DocumentController {
         req.file
       );
 
-      // Trigger AI extraction in background (simplified - in production use queue)
+      // Trigger AI extraction in background 
       setTimeout(async () => {
         try {
           const extractionResult = await aiService.extractDocumentData(
@@ -46,7 +46,7 @@ class DocumentController {
         message: 'Document uploaded successfully',
         document: {
           ...document,
-          file_path: undefined, // Don't expose file path
+          file_path: undefined, 
         },
       });
     } catch (error) {
@@ -60,7 +60,6 @@ class DocumentController {
 
       const documents = await documentService.getApplicationDocuments(applicationId);
 
-      // Remove file paths from response for security
       const safeDocuments = documents.map(doc => ({
         ...doc,
         file_path: undefined,
@@ -84,7 +83,7 @@ class DocumentController {
 
       res.json({
         ...document,
-        file_path: undefined, // Don't expose actual path in API response
+        file_path: undefined, 
       });
     } catch (error) {
       next(error);
