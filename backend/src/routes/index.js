@@ -6,13 +6,11 @@ const config = require('../config');
 
 const router = express.Router();
 
-// Ensure upload directory exists
 const uploadDir = config.upload.dir;
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }
 
-// Configure multer for file uploads
 const storage = multer.memoryStorage();
 const upload = multer({
   storage,
@@ -53,20 +51,17 @@ router.post('/auth/register', authController.register);
 router.post('/auth/login', authController.login);
 router.get('/auth/me', authenticateToken, authController.getCurrentUser);
 
-// University & Program routes (public)
 router.get('/universities', universityController.getAllUniversities);
 router.get('/universities/:id', universityController.getUniversity);
 router.get('/universities/:id/programs', universityController.getUniversityPrograms);
 router.get('/programs/:id', universityController.getProgram);
 
-// Application routes (student)
 router.post('/applications', authenticateToken, applicationController.createApplication);
 router.get('/applications/my', authenticateToken, applicationController.getMyApplications);
 router.get('/applications/:id', authenticateToken, applicationController.getApplication);
 router.put('/applications/:id', authenticateToken, applicationController.updateApplication);
 router.post('/applications/:id/submit', authenticateToken, applicationController.submitApplication);
 
-// Application routes (admin)
 router.get('/applications', authenticateToken, requireRole('admin', 'super_admin'), applicationController.getAllApplications);
 router.get('/admin/applications', authenticateToken, requireRole('admin', 'super_admin'), applicationController.getAllApplications); // Alias for consistency
 router.put('/applications/:id/status', authenticateToken, requireRole('admin', 'super_admin'), applicationController.updateApplicationStatus);
@@ -86,7 +81,6 @@ router.post('/payments/confirm', authenticateToken, paymentController.confirmPay
 router.get('/payments/history', authenticateToken, paymentController.getPaymentHistory);
 router.get('/payments/my', authenticateToken, paymentController.getPaymentHistory); // Alias for consistency
 
-// Admin payment routes
 router.get('/admin/payments', authenticateToken, requireRole('admin', 'super_admin'), paymentController.getAllPayments);
 router.post('/admin/payments/:id/refund', authenticateToken, requireRole('admin', 'super_admin'), paymentController.processRefund);
 
@@ -98,7 +92,6 @@ router.get('/tickets/:id', authenticateToken, ticketController.getTicket);
 router.post('/tickets/:id/messages', authenticateToken, ticketController.addMessage);
 router.put('/tickets/:id/status', authenticateToken, ticketController.updateTicketStatus);
 
-// Admin ticket routes (alias for consistency)
 router.get('/admin/tickets', authenticateToken, requireRole('admin', 'super_admin'), ticketController.getAllTickets);
 router.patch('/admin/tickets/:id', authenticateToken, requireRole('admin', 'super_admin'), ticketController.updateTicketStatus);
 
@@ -108,7 +101,6 @@ router.post('/admin/programs', authenticateToken, requireRole('admin', 'super_ad
 router.post('/admin/programs/:programId/documents', authenticateToken, requireRole('admin', 'super_admin'), universityController.addRequiredDocument);
 router.post('/admin/programs/:programId/eligibility', authenticateToken, requireRole('admin', 'super_admin'), universityController.addEligibilityCriterion);
 
-// Analytics routes (admin)
 router.get('/admin/analytics/dashboard', authenticateToken, requireRole('admin', 'super_admin'), analyticsController.getDashboardStats);
 router.get('/admin/analytics/trends', authenticateToken, requireRole('admin', 'super_admin'), analyticsController.getApplicationTrends);
 
