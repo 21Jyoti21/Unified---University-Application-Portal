@@ -13,7 +13,7 @@ export default function LoginPage() {
   const [isLogin, setIsLogin] = useState(true);
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [userType, setUserType] = useState(null); // null, 'admin', or 'student'
+  const [userType, setUserType] = useState(null); 
   const [formData, setFormData] = useState({
     email: '',
     password: '',
