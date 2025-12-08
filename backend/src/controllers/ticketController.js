@@ -232,7 +232,6 @@ class TicketController {
       );
 
       if (result.rows.length === 0) {
-        // Admin can update any ticket
         const adminResult = await pool.query(
           `UPDATE support_tickets 
            SET ${updateFields.join(', ')}
