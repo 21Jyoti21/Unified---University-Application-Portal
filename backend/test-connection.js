@@ -1,7 +1,3 @@
-/**
- * Quick connection test for Neon database
- */
-
 require('dotenv').config();
 const { Pool } = require('pg');
 
@@ -9,11 +5,11 @@ async function test() {
   console.log('Testing Neon connection...\n');
   
   if (!process.env.DATABASE_URL) {
-    console.error('❌ DATABASE_URL not found in .env');
+    console.error('DATABASE_URL not found in .env');
     process.exit(1);
   }
   
-  console.log('✅ DATABASE_URL found');
+  console.log('DATABASE_URL found');
   const connStr = process.env.DATABASE_URL.trim();
   console.log('Connection string length:', connStr.length);
   console.log('Starts with postgresql://', connStr.startsWith('postgresql://'));
@@ -27,15 +23,15 @@ async function test() {
   });
   
   try {
-    console.log('\n🔄 Attempting connection...');
+    console.log('\nAttempting connection...');
     const result = await pool.query('SELECT NOW(), version()');
-    console.log('✅ SUCCESS! Connected to Neon');
+    console.log('SUCCESS! Connected to Neon');
     console.log('Time:', result.rows[0].now);
     console.log('Version:', result.rows[0].version.split(' ')[0]);
     await pool.end();
     process.exit(0);
   } catch (err) {
-    console.error('\n❌ Connection failed!');
+    console.error('\nConnection failed!');
     console.error('Error:', err.message);
     console.error('Code:', err.code);
     console.error('\nFull error:', err);
