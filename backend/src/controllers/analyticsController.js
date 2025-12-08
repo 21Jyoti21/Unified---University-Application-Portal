@@ -25,7 +25,7 @@ class AnalyticsController {
       );
       stats.recentApplications = parseInt(recentApps.rows[0].count);
 
-      // Applications requiring attention (AI_FLAGGED, ISSUE_RAISED)
+      // Applications requiring attention 
       const attentionApps = await pool.query(
         `SELECT COUNT(*) as count 
          FROM applications 
