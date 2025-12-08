@@ -25,12 +25,10 @@ export default function StudentsPage() {
 
   const fetchStudents = async () => {
     try {
-      // Note: This endpoint might need to be created in the backend
       const response = await api.get('/admin/students');
       setStudents(response.data || []);
     } catch (error) {
       console.error('Error fetching students:', error);
-      // Fallback: try to get from applications
       try {
         const appsResponse = await api.get('/admin/applications');
         const apps = appsResponse.data || [];
