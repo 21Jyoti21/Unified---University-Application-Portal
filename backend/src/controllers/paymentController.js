@@ -51,12 +51,10 @@ class PaymentController {
         [applicationId, req.user.id, paymentType, amount]
       );
 
-      // In production, integrate with Stripe/PayPal/etc.
-      // For now, return payment intent
       res.status(201).json({
         message: 'Payment intent created',
         payment: paymentResult.rows[0],
-        clientSecret: `mock_secret_${paymentResult.rows[0].id}`, // Mock for now
+        clientSecret: `mock_secret_${paymentResult.rows[0].id}`,
       });
     } catch (error) {
       next(error);
@@ -86,7 +84,6 @@ class PaymentController {
 
       const payment = paymentResult.rows[0];
 
-      // Update application status based on payment type
       if (payment.payment_type === 'APPLICATION_FEE') {
         await pool.query(
           `UPDATE applications 
