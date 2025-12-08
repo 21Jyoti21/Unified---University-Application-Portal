@@ -36,6 +36,10 @@ pool.on('error', (err) => {
 async function testConnection() {
   try {
     const client = await pool.connect();
+    
+    const dbName = await client.query("SELECT current_database()");
+    console.log("🚀 Connected to database:", dbName.rows[0].current_database);
+    
     const result = await client.query('SELECT NOW() as current_time, version() as pg_version');
     console.log('✅ Database connected successfully at', result.rows[0].current_time);
     console.log('📊 PostgreSQL:', result.rows[0].pg_version.split(' ')[0] + ' ' + result.rows[0].pg_version.split(' ')[1]);
