@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS universities (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Programs table (programs offered by universities)
+-- Programs table 
 CREATE TABLE IF NOT EXISTS programs (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     university_id UUID NOT NULL REFERENCES universities(id) ON DELETE CASCADE,
@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS programs (
     UNIQUE(university_id, code)
 );
 
--- Eligibility criteria table (configurable per program)
+-- Eligibility criteria table 
 CREATE TABLE IF NOT EXISTS eligibility_criteria (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     program_id UUID NOT NULL REFERENCES programs(id) ON DELETE CASCADE,
@@ -143,7 +143,7 @@ CREATE TABLE IF NOT EXISTS verification_logs (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Issues/Raised issues table
+-- Issues table
 CREATE TABLE IF NOT EXISTS issues (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     application_id UUID NOT NULL REFERENCES applications(id) ON DELETE CASCADE,
@@ -203,7 +203,7 @@ CREATE TABLE IF NOT EXISTS ticket_messages (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Analytics/application metrics (for admin dashboard)
+-- Analytics metrics 
 CREATE TABLE IF NOT EXISTS application_metrics (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     date DATE NOT NULL,
@@ -215,7 +215,7 @@ CREATE TABLE IF NOT EXISTS application_metrics (
     UNIQUE(date, university_id, program_id, status)
 );
 
--- Create indexes for performance
+-- indexes for performance
 CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
 CREATE INDEX IF NOT EXISTS idx_users_role ON users(role);
 CREATE INDEX IF NOT EXISTS idx_applications_student_id ON applications(student_id);
