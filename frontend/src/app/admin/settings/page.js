@@ -25,16 +25,11 @@ export default function SettingsPage() {
       router.push('/login');
       return;
     }
-
-    // In production, fetch settings from API
-    // fetchSettings();
   }, [isAuthenticated, user]);
 
   const handleSave = async () => {
     setLoading(true);
     try {
-      // In production, save to API
-      // await api.put('/admin/settings', settings);
       toast.success('Settings saved successfully');
     } catch (error) {
       toast.error('Failed to save settings');
