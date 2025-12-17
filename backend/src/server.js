@@ -29,8 +29,8 @@ app.use(errorHandler);
 // Start server
 const PORT = config.port;
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-  console.log(`📝 Environment: ${config.nodeEnv}`);
+  console.log(` Server running on port ${PORT}`);
+  console.log(` Environment: ${config.nodeEnv}`);
 });
 
 module.exports = app;
